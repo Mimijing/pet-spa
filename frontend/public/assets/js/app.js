@@ -203,18 +203,18 @@ class PetSpaApp {
 
                         <form id="loginForm">
                             <div class="form-group">
-                                <label class="form-label">Correo Electrónico</label>
-                                <input type="email" name="email" class="form-input" placeholder="tu@email.com" required>
+                                <label class="form-label text-white">Correo Electrónico</label>
+                                <input type="email" name="email" class="form-input" placeholder="tu@email.com" autocomplete="email" required>
                             </div>
 
                             <div class="form-group">
-                                <label class="form-label">Contraseña</label>
-                                <input type="password" name="password" class="form-input" placeholder="••••••••" required>
+                                <label class="form-label text-white">Contraseña</label>
+                                <input type="password" name="password" class="form-input" placeholder="••••••••" autocomplete="current-password" required>
                             </div>
 
-                            <div class="form-group" style="display: flex; align-items: center; gap: 8px;">
+                            <div class="form-group flex items-center gap-2">
                                 <input type="checkbox" id="rememberMe" name="remember_me">
-                                <label for="rememberMe" style="margin: 0; cursor: pointer;">Recuerda mi sesión</label>
+                                <label for="rememberMe" style="margin: 0; cursor: pointer;" class="text-gray-200">Recuerda mi sesión</label>
                             </div>
 
                             <button type="submit" class="btn btn-primary w-full" style="width: 100%; padding: 12px;">
@@ -270,7 +270,7 @@ class PetSpaApp {
         if (pwdInput) {
             const toggle = document.createElement('div');
             toggle.style.marginTop = '8px';
-            toggle.innerHTML = `<label style="font-size:14px; color:#555; cursor:pointer;"><input type='checkbox' id='showPwdLogin' style='margin-right:8px;'> Mostrar contraseña</label>`;
+            toggle.innerHTML = `<label class="flex items-center gap-2" style="font-size:14px; color:var(--text-light); cursor:pointer;"><input type='checkbox' id='showPwdLogin' style='margin-right:8px;'> Mostrar contraseña</label>`;
             pwdInput.parentNode.appendChild(toggle);
             document.getElementById('showPwdLogin').addEventListener('change', (ev) => {
                 pwdInput.type = ev.target.checked ? 'text' : 'password';
@@ -1522,8 +1522,8 @@ class PetSpaApp {
                         </div>
 
                         <div class="form-group">
-                            <label for="email">Email *</label>
-                            <input type="email" id="email" name="email" required
+                            <label for="email" class="text-white">Email *</label>
+                            <input type="email" id="email" name="email" class="form-input" value="" autocomplete="off" required
                                    placeholder="ej@ejemplo.com">
                         </div>
 
@@ -1537,35 +1537,36 @@ class PetSpaApp {
                         </div>
 
                         <div class="form-group">
-                            <label for="ci">Cédula de Identidad (CI)</label>
-                            <input type="text" id="ci" name="ci"
+                            <label for="ci" class="text-white">Cédula de Identidad (CI)</label>
+                            <input type="text" id="ci" name="ci" class="form-input"
                                    placeholder="Ej: 1.234.567-8">
                         </div>
 
                         <div class="form-group">
-                            <label for="telefono">Teléfono *</label>
-                            <input type="tel" id="telefono" name="telefono" required
+                            <label for="telefono" class="text-white">Teléfono *</label>
+                            <input type="tel" id="telefono" name="telefono" class="form-input" required
                                    placeholder="Ej: +598 99 123456">
                         </div>
 
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="password">Contraseña *</label>
-                                <input type="password" id="password" name="password" required
-                                       placeholder="Mín. 8 caracteres">
+                                    <label for="password" class="text-white">Contraseña *</label>
+                                    <input type="password" id="password" name="password" class="form-input" required
+                                        placeholder="Mín. 8 caracteres">
                                 <small style="color: #666; margin-top: 4px; display: block;">
-                                    Debe contener: mayúscula, minúscula, número y carácter especial
+                                        Debe contener: mayúscula, minúscula, número y carácter especial
                                 </small>
                             </div>
 
                             <div class="form-group">
-                                <label for="password_confirmation">Confirmar Contraseña *</label>
-                                <input type="password" id="password_confirmation" name="password_confirmation" required
-                                       placeholder="Repite la contraseña">
+                                    <label for="password_confirmation" class="text-white">Confirmar Contraseña *</label>
+                                    <input type="password" id="password_confirmation" name="password_confirmation" class="form-input" required
+                                        placeholder="Repite la contraseña">
                             </div>
                         </div>
 
                         <div class="form-group" id="passwordMessage" style="display: none; margin-top: 8px; padding: 8px; border-radius: 4px;"></div>
+                        <div id="createStaffFormMessage" class="form-group" style="display: none; margin-top: 8px; padding: 10px; border-radius: 4px;"></div>
 
                         <div class="form-actions" style="margin-top: 20px; display: flex; gap: 10px;">
                             <button type="submit" class="btn btn-primary" id="submitBtn">
@@ -1635,13 +1636,14 @@ class PetSpaApp {
             }
 
             .modal-content {
-                background: white;
+                background: var(--bg-card);
                 border-radius: 8px;
-                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+                box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
                 width: 90%;
                 max-width: 600px;
                 max-height: 90vh;
                 overflow-y: auto;
+                border: 2px solid rgba(157,78,221,0.18);
             }
 
             .modal-header {
@@ -1655,7 +1657,7 @@ class PetSpaApp {
             .modal-header h2 {
                 margin: 0;
                 font-size: 24px;
-                color: #333;
+                color: var(--text-light);
             }
 
             .btn-close {
@@ -1663,7 +1665,7 @@ class PetSpaApp {
                 border: none;
                 font-size: 24px;
                 cursor: pointer;
-                color: #999;
+                color: var(--text-muted);
             }
 
             .btn-close:hover {
@@ -1682,24 +1684,26 @@ class PetSpaApp {
                 display: block;
                 margin-bottom: 6px;
                 font-weight: 500;
-                color: #333;
+                color: var(--text-light);
             }
 
             .form-group input,
             .form-group select {
                 width: 100%;
                 padding: 10px;
-                border: 1px solid #ddd;
+                border: 2px solid rgba(45,45,68,0.6);
                 border-radius: 4px;
                 font-size: 14px;
                 box-sizing: border-box;
+                background: rgba(10,10,20,0.6);
+                color: var(--text-light);
             }
 
             .form-group input:focus,
             .form-group select:focus {
                 outline: none;
-                border-color: #007bff;
-                box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+                border-color: var(--primary);
+                box-shadow: 0 0 12px rgba(157, 78, 221, 0.35), inset 0 0 8px rgba(157,78,221,0.06);
             }
 
             .form-row {
@@ -1738,7 +1742,23 @@ class PetSpaApp {
 
         const form = document.getElementById('createStaffForm');
         const submitBtn = document.getElementById('submitBtn');
+        const messageBox = document.getElementById('createStaffFormMessage');
         const formData = new FormData(form);
+
+        const showMessage = (text, type = 'error') => {
+            if (!messageBox) return;
+            messageBox.style.display = 'block';
+            messageBox.style.backgroundColor = type === 'success' ? '#d4edda' : '#f8d7da';
+            messageBox.style.color = type === 'success' ? '#155724' : '#721c24';
+            messageBox.style.border = `1px solid ${type === 'success' ? '#c3e6cb' : '#f5c6cb'}`;
+            messageBox.textContent = text;
+        };
+
+        const clearMessage = () => {
+            if (!messageBox) return;
+            messageBox.textContent = '';
+            messageBox.style.display = 'none';
+        };
 
         const data = {
             nombre_completo: formData.get('nombre_completo'),
@@ -1752,36 +1772,61 @@ class PetSpaApp {
 
         // Validaciones básicas
         if (data.password !== data.password_confirmation) {
-            UI.alert('Las contraseñas no coinciden', 'error');
+            const message = 'Las contraseñas no coinciden';
+            UI.alert(message, 'error');
+            showMessage(message, 'error');
             return;
         }
 
         if (data.password.length < 8) {
-            UI.alert('La contraseña debe tener mínimo 8 caracteres', 'error');
+            const message = 'La contraseña debe tener mínimo 8 caracteres';
+            UI.alert(message, 'error');
+            showMessage(message, 'error');
+            return;
+        }
+
+        const passwordHasUppercase = /[A-Z]/.test(data.password);
+        const passwordHasNumber = /[0-9]/.test(data.password);
+        const passwordHasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(data.password);
+
+        if (!passwordHasUppercase || !passwordHasNumber || !passwordHasSpecial) {
+            const message = 'La contraseña debe incluir mayúscula, número y carácter especial';
+            UI.alert(message, 'error');
+            showMessage(message, 'error');
             return;
         }
 
         if (![2, 3].includes(data.rol_id)) {
-            UI.alert('Rol inválido. Solo puedes crear Recepción o Groomer', 'error');
+            const message = 'Rol inválido. Solo puedes crear Recepción o Groomer';
+            UI.alert(message, 'error');
+            showMessage(message, 'error');
             return;
         }
 
         try {
             submitBtn.disabled = true;
             submitBtn.textContent = 'Creando...';
+            clearMessage();
 
             const result = await api.createStaff(data);
 
             if (result.success) {
                 UI.alert('Empleado creado correctamente', 'success');
+                showMessage('Empleado creado correctamente', 'success');
                 document.getElementById('createStaffModal').remove();
                 await this.loadUsersList();
             } else {
-                UI.alert(this.formatApiErrors(result.errors) || result.message || 'Error al crear empleado', 'error');
+                const errorDetails = this.formatApiErrors(result.errors);
+                const message = errorDetails ? `${result.message || 'Error al crear empleado'}: ${errorDetails}` : (result.message || 'Error al crear empleado');
+                UI.showValidationErrors(result.errors || {});
+                UI.alert(message, 'error');
+                showMessage(message, 'error');
             }
         } catch (error) {
             console.error('Error:', error);
-            UI.alert('Error al crear empleado: ' + error.message, 'error');
+            const message = 'Error al crear empleado: ' + error.message;
+            UI.alert(message, 'error');
+            showMessage(message, 'error');
         } finally {
             submitBtn.disabled = false;
             submitBtn.textContent = 'Crear Empleado';
